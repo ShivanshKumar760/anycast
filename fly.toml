@@ -1,0 +1,29 @@
+app = "shivansh-blog-api"
+primary_region = "sin"
+
+[build]
+
+[deploy]
+    release_command = "python manage.py migrate --noinput"
+
+[env]
+    ALLOWED_HOSTS = "shivansh-blog-api.fly.dev"
+
+[http_service]
+    internal_port = 8000
+    force_https = true
+    auto_stop_machines = "stop"
+    auto_start_machines = true
+    min_machines_running = 0
+    [[http_service.checks]]
+        method = "GET"
+        path = "/api/health/"
+        interval = "30s"
+        timeout = "5s"
+        grace_period = "15s"
+        [http_service.checks.headers]
+            Host = "shivansh-blog-api.fly.dev"  # Fixed: hyphen instead of dot
+
+[[vm]]
+    size = "shared-cpu-1x"
+    memory = "512mb"  # Fixed: mb instead of md
